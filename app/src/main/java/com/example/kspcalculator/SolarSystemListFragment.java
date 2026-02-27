@@ -10,16 +10,19 @@ import android.widget.AutoCompleteTextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.NavController;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class SolarSystemListFragment extends Fragment {
+public class SolarSystemListFragment extends Fragment implements CelestialBodyAdapter.OnItemClickListener {
 
     private RecyclerView recyclerView;
     private CelestialBodyAdapter adapter;
+    private NavController navController;
 
     @Nullable
     @Override
@@ -30,6 +33,8 @@ public class SolarSystemListFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        navController = Navigation.findNavController(view);
 
         AutoCompleteTextView dropdown = view.findViewById(R.id.solar_system_dropdown);
         recyclerView = view.findViewById(R.id.celestial_body_list);
@@ -47,6 +52,7 @@ public class SolarSystemListFragment extends Fragment {
             Suns selectedSun = Suns.values()[position];
             List<Celestial_Body> celestialBodies = CelestialBodyDataProvider.getCelestialBodies(selectedSun);
             adapter = new CelestialBodyAdapter(celestialBodies);
+            adapter.setOnItemClickListener(this);
             recyclerView.setAdapter(adapter);
         });
 
@@ -56,7 +62,21 @@ public class SolarSystemListFragment extends Fragment {
             Suns selectedSun = Suns.values()[0];
             List<Celestial_Body> celestialBodies = CelestialBodyDataProvider.getCelestialBodies(selectedSun);
             adapter = new CelestialBodyAdapter(celestialBodies);
+            adapter.setOnItemClickListener(this);
             recyclerView.setAdapter(adapter);
+        }
+    }
+
+    @Override
+    public void onItemClick(Celestial_Body celestialBody) {
+        Bundle bundle = new Bundle();
+        bundle.putString("bodyId", celestialBody.getName().toLowerCase());
+        if (celestialBody instanceof Sun) {
+            navController.navigate(R.id.action_nav_planet_info_to_nav_sun_info, bundle);
+        } else if (celestialBody instanceof Planet) {
+            navController.navigate(R.id.action_nav_planet_info_to_nav_planet_info_details, bundle);
+        } else if (celestialBody instanceof Moon) {
+            navController.navigate(R.id.action_nav_planet_info_to_nav_moon_info, bundle);
         }
     }
 }

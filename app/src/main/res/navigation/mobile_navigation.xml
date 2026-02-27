@@ -9,7 +9,17 @@
         android:id="@+id/nav_planet_info"
         android:name="com.example.kspcalculator.SolarSystemListFragment"
         android:label="@string/menu_planet_info"
-        tools:layout="@layout/fragment_solar_system_list" />
+        tools:layout="@layout/fragment_solar_system_list" >
+        <action
+            android:id="@+id/action_nav_planet_info_to_nav_sun_info"
+            app:destination="@id/nav_sun_info" />
+        <action
+            android:id="@+id/action_nav_planet_info_to_nav_planet_info_details"
+            app:destination="@id/nav_planet_info_details" />
+        <action
+            android:id="@+id/action_nav_planet_info_to_nav_moon_info"
+            app:destination="@id/nav_moon_info" />
+    </fragment>
 
     <fragment
         android:id="@+id/nav_orbital_calculator"
@@ -34,4 +44,35 @@
         android:name="com.example.kspcalculator.ui.settings.SettingsFragment"
         android:label="@string/menu_settings"
         tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/nav_sun_info"
+        android:name="com.example.kspcalculator.ui.suninfo.SunInfoFragment"
+        android:label="Sun Info"
+        tools:layout="@layout/fragment_sun_info" >
+        <argument
+            android:name="bodyId"
+            app:argType="string"
+            android:defaultValue="kerbol" />
+    </fragment>
+    <fragment
+        android:id="@+id/nav_planet_info_details"
+        android:name="com.example.kspcalculator.ui.planetinfo.PlanetInfoFragment"
+        android:label="Planet Info"
+        tools:layout="@layout/fragment_planet_info" >
+        <argument
+            android:name="bodyId"
+            app:argType="string"
+            android:defaultValue="kerbin" />
+    </fragment>
+    <fragment
+        android:id="@+id/nav_moon_info"
+        android:name="com.example.kspcalculator.ui.mooninfo.MoonInfoFragment"
+        android:label="Moon Info"
+        tools:layout="@layout/fragment_moon_info" >
+        <argument
+            android:name="bodyId"
+            app:argType="string"
+            android:defaultValue="mun" />
+    </fragment>
 </navigation>

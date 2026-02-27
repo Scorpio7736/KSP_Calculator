@@ -14,6 +14,15 @@ import java.util.List;
 public class CelestialBodyAdapter extends RecyclerView.Adapter<CelestialBodyAdapter.ViewHolder> {
 
     private final List<Celestial_Body> celestialBodies;
+    private OnItemClickListener listener;
+
+    public interface OnItemClickListener {
+        void onItemClick(Celestial_Body celestialBody);
+    }
+
+    public void setOnItemClickListener(OnItemClickListener listener) {
+        this.listener = listener;
+    }
 
     public CelestialBodyAdapter(List<Celestial_Body> celestialBodies) {
         this.celestialBodies = celestialBodies;
@@ -31,6 +40,12 @@ public class CelestialBodyAdapter extends RecyclerView.Adapter<CelestialBodyAdap
         Celestial_Body celestialBody = celestialBodies.get(position);
         holder.name.setText(celestialBody.getName());
         holder.image.setImageResource(celestialBody.getImageResId());
+
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onItemClick(celestialBody);
+            }
+        });
     }
 
     @Override

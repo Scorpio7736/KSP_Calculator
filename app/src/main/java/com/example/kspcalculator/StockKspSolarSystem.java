@@ -122,7 +122,19 @@ public class StockKspSolarSystem
             Planets.JOOL
     );
 
-
+    public static final Moon BOP = new Moon(
+            "Bop",
+            130f,
+            3.73e16f,
+            false,
+            Astronomical_Terms.TERRESTRIAL,
+            false,
+            false,
+            true,
+            R.drawable.bop,
+            0.59f,
+            Planets.JOOL
+    );
 
     public static final Moon POL = new Moon(
             "Pol",
@@ -135,20 +147,6 @@ public class StockKspSolarSystem
             true,
             R.drawable.pol,
             0.373f,
-            Planets.JOOL
-    );
-
-    public static final Moon BOP = new Moon(
-            "Bop",
-            130f,
-            3.73e16f,
-            false,
-            Astronomical_Terms.TERRESTRIAL,
-            false,
-            false,
-            true,
-            R.drawable.bop,
-            0.59f,
             Planets.JOOL
     );
 
