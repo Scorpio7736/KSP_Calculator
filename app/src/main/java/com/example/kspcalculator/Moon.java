@@ -41,6 +41,11 @@ public class Moon extends Celestial_Body {
         return orbits;
     }
 
+    public String getMoonOf()
+    {
+        return String.format("Moon of %s", orbits.toString());
+    }
+
     @Override
     public List<String> getAttributes() {
         List<String> out = super.getAttributes();

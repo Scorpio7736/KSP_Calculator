@@ -252,4 +252,17 @@ public class StockKspSolarSystem
 
     // Convenience list if you want to iterate all planets
     public static final List<Planet> ALL_PLANETS = Arrays.asList(MOHO, EVE, KERBIN, DUNA, DRES, JOOL, EELOO);
+
+    public static final List<Sun> ALL_SUNS = Arrays.asList(KERBOL);
+
+    public static final List<Celestial_Body> Stock_Solar_System = Arrays.asList(
+            KERBOL,
+            MOHO,
+            EVE, GILLY,
+            KERBIN, MUN, MINMUS,
+            DUNA, IKE,
+            DRES,
+            JOOL, LAYTHE, VALL, TYLO, BOP, POL,
+            EELOO
+    );
 }
