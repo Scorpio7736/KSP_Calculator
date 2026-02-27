@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/nav_planet_info">
+
+    <fragment
+        android:id="@+id/nav_planet_info"
+        android:name="com.example.kspcalculator.ui.planetinfo.PlanetInfoFragment"
+        android:label="@string/menu_planet_info"
+        tools:layout="@layout/fragment_planet_info" />
+
+    <fragment
+        android:id="@+id/nav_orbital_calculator"
+        android:name="com.example.kspcalculator.ui.orbitalcalculator.OrbitalCalculatorFragment"
+        android:label="@string/menu_orbital_calculator"
+        tools:layout="@layout/fragment_orbital_calculator" />
+
+    <fragment
+        android:id="@+id/nav_placeholder1"
+        android:name="com.example.kspcalculator.ui.placeholder1.Placeholder1Fragment"
+        android:label="@string/menu_placeholder1"
+        tools:layout="@layout/fragment_placeholder1" />
+
+    <fragment
+        android:id="@+id/nav_placeholder2"
+        android:name="com.example.kspcalculator.ui.placeholder2.Placeholder2Fragment"
+        android:label="@string/menu_placeholder2"
+        tools:layout="@layout/fragment_placeholder2" />
+
+    <fragment
+        android:id="@+id/nav_settings"
+        android:name="com.example.kspcalculator.ui.settings.SettingsFragment"
+        android:label="@string/menu_settings"
+        tools:layout="@layout/fragment_settings" />
+</navigation>
