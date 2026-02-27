@@ -1,10 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+
+    <!-- ===== KSP / Space UI Theme =====
+         Design goals:
+         - Dark “space” surfaces for backgrounds
+         - Kerbal green as primary accent
+         - Rocket flame orange for warnings/CTAs
+         - Sky/cyan for links, info states, and secondary actions
+    -->
+
+    <!-- Backgrounds -->
+    <color name="ksp_space_bg">#FF070B14</color>        <!-- App background (deep space) -->
+    <color name="ksp_surface_1">#FF0E1424</color>       <!-- Cards / elevated surfaces -->
+    <color name="ksp_surface_2">#FF141C30</color>       <!-- Dialogs / sheets / panels -->
+    <color name="ksp_border">#FF24304A</color>          <!-- Dividers / outlines -->
+
+    <!-- Text -->
+    <color name="ksp_text_primary">#FFF2F6FF</color>    <!-- Primary text on dark -->
+    <color name="ksp_text_secondary">#FFB8C2D6</color>  <!-- Secondary / helper text -->
+    <color name="ksp_text_muted">#FF7F8BA3</color>      <!-- Disabled / hint text -->
+
+    <!-- Accents (brand-ish) -->
+    <color name="ksp_kerbal_green">#FF6FE35B</color>    <!-- Primary buttons / highlights -->
+    <color name="ksp_kerbal_green_dark">#FF2DAA3E</color><!-- Pressed state / darker accent -->
+    <color name="ksp_cyan">#FF35D0FF</color>            <!-- Links / info / secondary action -->
+    <color name="ksp_cyan_dark">#FF12A7D8</color>       <!-- Pressed state / focused outlines -->
+
+    <!-- Status / semantic -->
+    <color name="ksp_success">#FF43D17A</color>         <!-- Success state -->
+    <color name="ksp_warning">#FFFFB020</color>         <!-- Warnings / caution -->
+    <color name="ksp_danger">#FFFF4B4B</color>          <!-- Errors / destructive actions -->
+
+    <!-- Misc / UI effects -->
+    <color name="ksp_orbit_line">#FF9AA7C7</color>       <!-- Orbit path lines / chart strokes -->
+    <color name="ksp_star_yellow">#FFFFD36B</color>      <!-- Star/kerbol highlight, badges -->
+    <color name="ksp_overlay_scrim">#99000000</color>    <!-- Modal scrim (60% black) -->
+
 </resources>
