@@ -4,9 +4,8 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
-import android.widget.Spinner;
+import android.widget.AutoCompleteTextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -32,7 +31,7 @@ public class SolarSystemListFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        Spinner spinner = view.findViewById(R.id.solar_system_spinner);
+        AutoCompleteTextView dropdown = view.findViewById(R.id.solar_system_dropdown);
         recyclerView = view.findViewById(R.id.celestial_body_list);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
@@ -41,23 +40,23 @@ public class SolarSystemListFragment extends Fragment {
             sunNames.add(sun.name());
         }
 
-        ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_item, sunNames);
-        spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinner.setAdapter(spinnerAdapter);
+        ArrayAdapter<String> dropdownAdapter = new ArrayAdapter<>(requireContext(), android.R.layout.simple_dropdown_item_1line, sunNames);
+        dropdown.setAdapter(dropdownAdapter);
 
-        spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                Suns selectedSun = Suns.values()[position];
-                List<Celestial_Body> celestialBodies = CelestialBodyDataProvider.getCelestialBodies(selectedSun);
-                adapter = new CelestialBodyAdapter(celestialBodies);
-                recyclerView.setAdapter(adapter);
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> parent) {
-                // Do nothing
-            }
+        dropdown.setOnItemClickListener((parent, view1, position, id) -> {
+            Suns selectedSun = Suns.values()[position];
+            List<Celestial_Body> celestialBodies = CelestialBodyDataProvider.getCelestialBodies(selectedSun);
+            adapter = new CelestialBodyAdapter(celestialBodies);
+            recyclerView.setAdapter(adapter);
         });
+
+        // Automatically select the first sun in the list
+        if (!sunNames.isEmpty()) {
+            dropdown.setText(sunNames.get(0), false);
+            Suns selectedSun = Suns.values()[0];
+            List<Celestial_Body> celestialBodies = CelestialBodyDataProvider.getCelestialBodies(selectedSun);
+            adapter = new CelestialBodyAdapter(celestialBodies);
+            recyclerView.setAdapter(adapter);
+        }
     }
 }
