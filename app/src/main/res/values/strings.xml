@@ -24,4 +24,32 @@
         item
     </string>
     <string name="body_image_description">Image of the celestial body</string>
+    <string name="transfer_origin">Origin</string>
+    <string name="transfer_destination">Destination</string>
+    <string name="transfer_parking_altitude">Parking altitude above surface</string>
+    <string name="transfer_metre_unit">m</string>
+    <string name="transfer_kilometre_unit">km</string>
+    <string name="transfer_metres">Metres</string>
+    <string name="transfer_kilometres">Kilometres</string>
+    <string name="transfer_phase_angle">Planetary phase angle</string>
+    <string name="transfer_phase_short">Phase angle</string>
+    <string name="transfer_ejection_angle">Ejection angle</string>
+    <string name="transfer_ejection_velocity">Ejection velocity</string>
+    <string name="transfer_ejection_burn">Ejection burn Δv</string>
+    <string name="transfer_unavailable">—</string>
+    <string name="transfer_angle_value">%1$.1f°</string>
+    <string name="transfer_speed_value">%1$,.1f m/s</string>
+    <string name="transfer_invalid_altitude">Enter a valid parking altitude.</string>
+    <string name="transfer_atmosphere_error">Parking orbit must be above the atmosphere (%1$s %2$s).</string>
+    <string name="transfer_soi_error">Parking orbit must be inside the sphere of influence.</string>
+    <string name="transfer_calculation_error">No valid transfer for this parking orbit.</string>
+    <string name="transfer_approximation">Circular, coplanar transfer estimate. Diagrams are schematic.</string>
+    <string name="transfer_diagram_empty">Enter a valid parking altitude</string>
+    <string name="transfer_diagram_phase_description">Phase angle %1$.1f degrees, from %2$s to %3$s</string>
+    <string name="transfer_diagram_ejection_description">Ejection angle %1$.1f degrees before %2$s</string>
+    <string name="transfer_prograde">Prograde</string>
+    <string name="transfer_retrograde">Retrograde</string>
+    <string name="transfer_burn_point">Burn position</string>
+    <string name="transfer_parking_orbit">Parking orbit</string>
+    <string name="transfer_path">Transfer path</string>
 </resources>

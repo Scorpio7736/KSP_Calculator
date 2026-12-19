@@ -3,6 +3,7 @@ package com.example.kspcalculator;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.Menu;
+import android.view.View;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.snackbar.Snackbar;
@@ -37,6 +38,11 @@ public class MainActivity extends AppCompatActivity {
         NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment_content_main);
         assert navHostFragment != null;
         NavController navController = navHostFragment.getNavController();
+        if (binding.appBarMain.fab != null) {
+            navController.addOnDestinationChangedListener((controller, destination, arguments) ->
+                    binding.appBarMain.fab.setVisibility(destination.getId() == R.id.nav_orbital_calculator
+                            ? View.GONE : View.VISIBLE));
+        }
 
         NavigationView navigationView = binding.navView;
         if (navigationView != null) {
