@@ -1,6 +1,8 @@
 package com.example.kspcalculator.ui.orbitalcalculator;
 
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.DashPathEffect;
 import android.graphics.Paint;
@@ -24,7 +26,14 @@ public class TransferDiagramView extends View {
     private static final float HEIGHT = 260f;
     private static final float CX = 160f;
     private static final float CY = 119f;
+    private static final float KERBOL_DRAW_RADIUS = 16f;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint bitmapPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+    private final RectF kerbolBounds = new RectF(
+            CX - KERBOL_DRAW_RADIUS,
+            CY - KERBOL_DRAW_RADIUS,
+            CX + KERBOL_DRAW_RADIUS,
+            CY + KERBOL_DRAW_RADIUS);
     private final DashPathEffect dotted = new DashPathEffect(new float[]{1f, 5f}, 0f);
     private final int orbitColor;
     private final int textColor;
@@ -39,6 +48,8 @@ public class TransferDiagramView extends View {
     private StockOrbit destination;
     private TopDownPlanetImage originImage;
     private TopDownPlanetImage destinationImage;
+    @Nullable
+    private Bitmap kerbolBitmap;
     private KspTransferMath.TransferResult result;
     private double phaseAngle;
     private double parkingAltitude;
@@ -62,6 +73,11 @@ public class TransferDiagramView extends View {
         }
         if (this.destination != destination) {
             destinationImage = TopDownPlanetImage.load(getContext(), destination);
+        }
+        if (origin.getParent() == StockOrbit.KERBOL && kerbolBitmap == null) {
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inScaled = false;
+            kerbolBitmap = BitmapFactory.decodeResource(getResources(), R.drawable.kerbol, options);
         }
         this.origin = origin;
         this.destination = destination;
@@ -140,7 +156,11 @@ public class TransferDiagramView extends View {
         canvas.drawLine(CX, CY, targetX, targetY, paint);
         angleArc(canvas, 36f, -(float) phaseAngle);
 
-        dot(canvas, CX, CY, 12f, parentColor);
+        if (origin.getParent() == StockOrbit.KERBOL && kerbolBitmap != null) {
+            canvas.drawBitmap(kerbolBitmap, null, kerbolBounds, bitmapPaint);
+        } else {
+            dot(canvas, CX, CY, 12f, parentColor);
+        }
         drawPhaseBody(canvas, CX + originRadius, CY, originColor, originImage);
         drawPhaseBody(canvas, targetX, targetY, destinationColor, destinationImage);
         label(canvas, origin.getParent().toString(), CX, CY + 26f, mutedColor, 10f, false);
