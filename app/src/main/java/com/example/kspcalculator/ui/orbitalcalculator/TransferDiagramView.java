@@ -37,6 +37,8 @@ public class TransferDiagramView extends View {
     private int parentColor;
     private StockOrbit origin;
     private StockOrbit destination;
+    private TopDownPlanetImage originImage;
+    private TopDownPlanetImage destinationImage;
     private KspTransferMath.TransferResult result;
     private double phaseAngle;
     private double parkingAltitude;
@@ -55,6 +57,12 @@ public class TransferDiagramView extends View {
 
     public void setTransfer(StockOrbit origin, StockOrbit destination, double phaseAngle,
             double parkingAltitude, @Nullable KspTransferMath.TransferResult result) {
+        if (this.origin != origin) {
+            originImage = TopDownPlanetImage.load(getContext(), origin);
+        }
+        if (this.destination != destination) {
+            destinationImage = TopDownPlanetImage.load(getContext(), destination);
+        }
         this.origin = origin;
         this.destination = destination;
         this.phaseAngle = phaseAngle;
@@ -106,8 +114,8 @@ public class TransferDiagramView extends View {
 
     private void drawPhase(Canvas canvas) {
         boolean outward = destination.getOrbitRadius() > origin.getOrbitRadius();
-        float originRadius = outward ? 58f : 93f;
-        float destinationRadius = outward ? 93f : 58f;
+        float originRadius = outward ? 55f : 88f;
+        float destinationRadius = outward ? 88f : 55f;
         double angle = Math.toRadians(phaseAngle);
         float targetX = CX + destinationRadius * (float) Math.cos(angle);
         float targetY = CY - destinationRadius * (float) Math.sin(angle);
@@ -133,13 +141,25 @@ public class TransferDiagramView extends View {
         angleArc(canvas, 36f, -(float) phaseAngle);
 
         dot(canvas, CX, CY, 12f, parentColor);
-        dot(canvas, CX + originRadius, CY, 7f, originColor);
-        dot(canvas, targetX, targetY, 7f, destinationColor);
+        drawPhaseBody(canvas, CX + originRadius, CY, originColor, originImage);
+        drawPhaseBody(canvas, targetX, targetY, destinationColor, destinationImage);
         label(canvas, origin.getParent().toString(), CX, CY + 26f, mutedColor, 10f, false);
 
         legend(canvas, 26f, 237f, originColor, origin.toString());
         legend(canvas, 125f, 237f, destinationColor, destination.toString());
         pathLegend(canvas, 211f, 237f);
+    }
+
+    private void drawPhaseBody(Canvas canvas, float x, float y, int color,
+            @Nullable TopDownPlanetImage image) {
+        if (image == null) {
+            dot(canvas, x, y, 7f, color);
+            return;
+        }
+
+        // Rotate the illuminated hemisphere toward the common parent at the center of the plot.
+        float lightDirection = (float) Math.toDegrees(Math.atan2(CY - y, CX - x));
+        image.draw(canvas, x, y, 11f, lightDirection);
     }
 
     private void drawEjection(Canvas canvas) {
@@ -159,10 +179,15 @@ public class TransferDiagramView extends View {
         angleArc(canvas, 38f, (float) result.ejectionAngleDegrees);
 
         drawDeparturePath(canvas, radius, burnAngle);
-        dot(canvas, CX, CY, 23f, originColor);
-        int planetTextColor = ColorUtils.calculateContrast(textColor, originColor)
-                >= ColorUtils.calculateContrast(backgroundColor, originColor) ? textColor : backgroundColor;
-        label(canvas, origin.toString(), CX, CY + 3f, planetTextColor, 10f, true);
+        if (originImage != null) {
+            // With prograde pointing right, the parent is above; retrograde reverses that direction.
+            originImage.draw(canvas, CX, CY, 25f, result.outwardTransfer ? -90f : 90f);
+        } else {
+            dot(canvas, CX, CY, 23f, originColor);
+            int planetTextColor = ColorUtils.calculateContrast(textColor, originColor)
+                    >= ColorUtils.calculateContrast(backgroundColor, originColor) ? textColor : backgroundColor;
+            label(canvas, origin.toString(), CX, CY + 3f, planetTextColor, 10f, true);
+        }
 
         // Tangential burn along the circular prograde parking orbit.
         float tangentX = -(float) Math.sin(burnAngle);
