@@ -1,4 +1,4 @@
-package com.example.kspcalculator;
+package com.example.kspcalculator.ui.solarsystem;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -14,6 +14,14 @@ import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.kspcalculator.R;
+import com.example.kspcalculator.data.CelestialBodyDataProvider;
+import com.example.kspcalculator.model.Celestial_Body;
+import com.example.kspcalculator.model.Moon;
+import com.example.kspcalculator.model.Planet;
+import com.example.kspcalculator.model.Sun;
+import com.example.kspcalculator.model.Suns;
 
 import java.util.ArrayList;
 import java.util.List;

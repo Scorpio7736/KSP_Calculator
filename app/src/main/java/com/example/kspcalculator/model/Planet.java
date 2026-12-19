@@ -1,4 +1,4 @@
-package com.example.kspcalculator;
+package com.example.kspcalculator.model;
 
 import java.util.Collections;
 import java.util.List;

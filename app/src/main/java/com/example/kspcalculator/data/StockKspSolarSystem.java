@@ -1,6 +1,15 @@
-package com.example.kspcalculator;
+package com.example.kspcalculator.data;
 
 import com.example.kspcalculator.R;
+import com.example.kspcalculator.model.Astronomical_Terms;
+import com.example.kspcalculator.model.Celestial_Body;
+import com.example.kspcalculator.model.Moon;
+import com.example.kspcalculator.model.Moons;
+import com.example.kspcalculator.model.Planet;
+import com.example.kspcalculator.model.Planets;
+import com.example.kspcalculator.model.Sun;
+import com.example.kspcalculator.model.Suns;
+
 import java.util.Arrays;
 import java.util.List;
 

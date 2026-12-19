@@ -1,4 +1,4 @@
-package com.example.kspcalculator;
+package com.example.kspcalculator.ui.solarsystem;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,6 +8,9 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.kspcalculator.R;
+import com.example.kspcalculator.model.Celestial_Body;
 
 import java.util.List;
 

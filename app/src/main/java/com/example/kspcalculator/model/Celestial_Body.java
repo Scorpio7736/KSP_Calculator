@@ -1,9 +1,10 @@
-package com.example.kspcalculator;
+package com.example.kspcalculator.model;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class Celestial_Body {
+public class Celestial_Body
+{
     private final String name;
     private final float diameterKm;     // km
     private final float massTonnes;     // tonnes
