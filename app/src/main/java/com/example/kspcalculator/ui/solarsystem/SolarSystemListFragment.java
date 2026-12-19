@@ -12,7 +12,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
-import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.kspcalculator.R;
@@ -46,7 +46,7 @@ public class SolarSystemListFragment extends Fragment implements CelestialBodyAd
 
         AutoCompleteTextView dropdown = view.findViewById(R.id.solar_system_dropdown);
         recyclerView = view.findViewById(R.id.celestial_body_list);
-        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+        recyclerView.setLayoutManager(new GridLayoutManager(getContext(), 2));
 
         List<String> sunNames = new ArrayList<>();
         for (Suns sun : Suns.values()) {
